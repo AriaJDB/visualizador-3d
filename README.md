@@ -4,14 +4,11 @@ Un visualizador 3D interactivo y moderno construido con React, Vite y Three.js (
 
 ## 🚀 Características
 
-- **Soporte GLTF/GLB:** Visualiza modelos optimizados para web (se recomienda `.glb` para integrar automáticamente todas las texturas).
+- **Soporte GLTF/GLB:** Visualiza modelos optimizados para web (se recomienda `.glb`). Por defecto carga automáticamente el modelo `trabajo.glb`.
 - **Controles de Cámara:** Navegación libre para orbitar, acercar y rotar el modelo en 360 grados usando el ratón o controles táctiles.
-- **Iluminación Dinámica:** Control en tiempo real mediante *sliders* para:
-  - Luz Ambiental (intensidad global).
-  - Luz Direccional (intensidad y color).
-  - Reflejos IBL (Image-Based Lighting) para que los metales y texturas rugosas reaccionen de forma realista.
-- **Entornos y Fondos:** Alterna sin problemas entre colores sólidos (mediante un selector de color) o un cielo dinámico con dispersión atmosférica profunda (Azul intenso).
-- **Diseño Moderno:** Interfaz flotante con efecto *Glassmorphism* (cristal esmerilado).
+- **Iluminación Dinámica:** Control en tiempo real mediante *sliders* para luces ambientales, direccionales y reflejos IBL.
+- **Entornos y Fondos:** Alterna sin problemas entre colores sólidos y un cielo dinámico con dispersión atmosférica.
+- **Rendimiento y Compatibilidad:** Optimizaciones de resolución (DPR) para dispositivos móviles, acceso local por IP y compatibilidad ampliada para Smart TVs y navegadores antiguos.
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -25,32 +22,37 @@ Un visualizador 3D interactivo y moderno construido con React, Vite y Three.js (
 ## 📦 Instalación
 
 1. Clona o descarga este repositorio en tu computadora.
-2. Abre la terminal en el directorio principal del proyecto.
-3. Asegúrate de tener instalado [Node.js](https://nodejs.org/) (se recomienda versión 18 o superior).
-4. Instala las dependencias ejecutando:
+2. **¡Importante!** Debido a los límites de tamaño de GitHub, el archivo del modelo 3D no se incluye en este repositorio. Debes colocar tu modelo 3D principal con el nombre **`trabajo.glb`** dentro de la carpeta **`public/`** (crea la carpeta si no existe).
+3. Abre la terminal en el directorio principal del proyecto.
+4. Asegúrate de tener instalado [Node.js](https://nodejs.org/) (se recomienda versión 18 o superior).
+5. Instala las dependencias ejecutando:
 
 ```bash
 npm install
 ```
 
-## 🖥️ Arranque (Desarrollo)
+## 🖥️ Uso y Arranque
 
-Para visualizar la aplicación localmente, ejecuta el siguiente comando:
+El proyecto está configurado para que sea visible desde otros dispositivos conectados a tu misma red Wi-Fi. Tienes dos formas de ejecutarlo:
 
+### Opción 1: Modo Desarrollo (Rápido, para Celulares y PCs)
+Recomendado para trabajar e interactuar rápido. Cualquier cambio en el código o modelos se refleja al instante.
 ```bash
 npm run dev
 ```
+Abre la dirección `Network` que muestra la terminal (ej. `http://192.168.0.x:5173`) en tu dispositivo. *(Ojo: Las Smart TVs muy antiguas podrían mostrar pantalla blanca en este modo debido al uso de módulos modernos).*
 
-Esto levantará el servidor de Vite. Abre en tu navegador la ruta que te indica la terminal (por defecto suele ser `http://localhost:5173`).
-
-## 🏗️ Construcción (Producción)
-
-Si deseas empaquetar la aplicación para subirla a un servidor (como Vercel, Netlify o GitHub Pages), ejecuta:
-
+### Opción 2: Modo Compatibilidad (Para Smart TVs o Producción)
+Si necesitas abrir la aplicación en un navegador antiguo (como el de una Smart TV), este modo traduce el código y genera la compatibilidad necesaria (Polyfills).
+1. Empaqueta el proyecto:
 ```bash
 npm run build
 ```
-Esto generará los archivos optimizados dentro de una carpeta llamada `dist/`.
+2. Inicia el servidor de prueba:
+```bash
+npm run preview
+```
+Ingresa a la IP de red mostrada en tu televisor.
 
 ## 🎨 Guía: Exportando desde Blender
 

@@ -2,14 +2,7 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Sky, Environment, useGLTF } from '@react-three/drei';
 
-function DefaultCube() {
-  return (
-    <mesh castShadow receiveShadow>
-      <boxGeometry args={[2, 2, 2]} />
-      <meshStandardMaterial color="#646cff" roughness={0.2} metalness={0.8} />
-    </mesh>
-  );
-}
+
 
 function Model({ url }) {
   const { scene } = useGLTF(url);
@@ -42,7 +35,7 @@ export default function Viewer3D({
 
   return (
     <div className="canvas-container">
-      <Canvas shadows camera={{ position: [5, 5, 5], fov: 50 }}>
+      <Canvas shadows dpr={[1, 2]} performance={{ min: 0.5 }} camera={{ position: [5, 5, 5], fov: 50 }}>
 
         {bgType === 'color' && <color attach="background" args={[bgColor]} />}
         {bgType === 'sky' && <Sky distance={450000} sunPosition={[0, 10, -50]} turbidity={0.1} rayleigh={0.5} mieCoefficient={0.002} mieDirectionalG={0.9} />}
@@ -58,7 +51,7 @@ export default function Viewer3D({
           position={[10, 10, 5]}
           intensity={directionalIntensity}
           color={directionalColor}
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={[512, 512]}
         />
 
         {/* Controls */}
@@ -66,7 +59,7 @@ export default function Viewer3D({
 
         {/* Model */}
         <Suspense fallback={null}>
-          {modelUrl ? <Model url={modelUrl} /> : <DefaultCube />}
+          <Model url={modelUrl || '/trabajo.glb'} />
         </Suspense>
 
       </Canvas>

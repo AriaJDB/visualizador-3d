@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Modelos 3D (ignorados por tamaño para GitHub)
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.bin
